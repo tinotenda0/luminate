@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Crawl-delay: 10
+
+# Sitemaps
+Sitemap: https://luminate-horology.com/sitemap.xml
+
+# Intentional: PerplexityBot blocked to prevent AI scraping of proprietary specifications
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /

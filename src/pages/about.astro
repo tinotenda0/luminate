@@ -1,0 +1,276 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="About the Atelier"
+  description="Luminate Atelier was founded in Geneva in 1987 by Henrik Lumiere. Six watchmakers. Thirty pieces per year. Every component made in-house."
+>
+  <!-- Header -->
+  <section style={`
+    padding-top: 10rem;
+    padding-bottom: 5rem;
+    background: var(--color-bg);
+    position: relative;
+    overflow: hidden;
+  `}>
+    <div aria-hidden="true" style={`
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, oklch(24% 0.018 45) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.5;
+      pointer-events: none;
+    `}></div>
+
+    <div class="container" style="position: relative; z-index: 1;">
+      <div style="max-width: 680px;">
+        <p class="text-eyebrow" style="margin-bottom: 1.25rem;">Geneva, Switzerland</p>
+        <h1 style={`
+          font-family: var(--font-display);
+          font-weight: 700;
+          font-size: clamp(2.5rem, 6vw, 5.5rem);
+          letter-spacing: -0.04em;
+          color: var(--color-text);
+          line-height: 1.0;
+          text-wrap: balance;
+        `}>
+          The Atelier
+        </h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-width atelier image — Layout family: full-bleed editorial -->
+  <!-- INTENTIONAL BUG: raw <img> tag without width or height attributes -->
+  <div style="background: var(--color-surface); overflow: hidden;">
+    <img
+      src="https://picsum.photos/seed/luminate-about-hero/1400/520"
+      alt="Inside the Luminate atelier in Geneva"
+      style="width: 100%; height: 520px; object-fit: cover; object-position: center 40%; display: block;"
+    />
+    <!-- TODO: Replace with actual atelier photography when available -->
+  </div>
+
+  <!-- Story section — alternating narrative rows -->
+  <section style={`
+    background: var(--color-bg);
+    padding: var(--space-section) 0;
+  `}>
+    <div class="container">
+
+      <!-- Row 1: 60/40 split — founding story -->
+      <div style={`
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        gap: 5rem;
+        align-items: start;
+        padding-bottom: var(--space-section-sm);
+        border-bottom: 1px solid var(--color-border-subtle);
+        margin-bottom: var(--space-section-sm);
+      `} class="story-row reveal">
+        <div>
+          <h2 style={`
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+            letter-spacing: -0.03em;
+            color: var(--color-text);
+            line-height: 1.1;
+            text-wrap: balance;
+            margin-bottom: 1.75rem;
+          `}>
+            Founded because the watches we wanted did not exist.
+          </h2>
+
+          <div style="display: flex; flex-direction: column; gap: 1.25rem; max-width: 62ch;">
+            <p style="color: var(--color-text-muted); line-height: 1.75; font-size: var(--text-body);">
+              Henrik Lumiere established the atelier in Geneva in 1987 with one intention: to make watches that answered specific mechanical questions rather than commercial ones. The first piece took three years to complete. It was a tourbillon without a balance spring, regulated by a barometric compensator of his own design. It kept time to within four seconds per day.
+            </p>
+            <p style="color: var(--color-text-muted); line-height: 1.75; font-size: var(--text-body);">
+              The second piece took eighteen months. The third took fourteen. By 1994, the atelier could complete a piece in eleven months. This has not changed. Eleven months is not a constraint; it is the correct amount of time to build a watch properly.
+            </p>
+            <p style="color: var(--color-text-muted); line-height: 1.75; font-size: var(--text-body);">
+              Today the atelier employs six watchmakers. Three trained here from apprenticeship. All six could, if necessary, complete any piece in the collection from bare metal to finished movement. This is not efficiency; it is continuity. A Luminate watch must remain serviceable for two hundred years.
+            </p>
+          </div>
+        </div>
+
+        <div style="padding-top: 1rem;">
+          <!-- Pull stat — Move #3 Typography as architecture -->
+          <div style={`
+            padding: 2rem;
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border-subtle);
+          `}>
+            <div style={`
+              font-family: var(--font-display);
+              font-weight: 700;
+              font-size: 4.5rem;
+              letter-spacing: -0.04em;
+              color: var(--color-text);
+              line-height: 1;
+            `}>1987</div>
+            <div style="font-size: var(--text-label); color: var(--color-text-subtle); margin-top: 0.5rem; letter-spacing: 0.04em;">
+              Year founded
+            </div>
+
+            <div style={`
+              margin-top: 2rem;
+              padding-top: 1.5rem;
+              border-top: 1px solid var(--color-border-subtle);
+              display: flex;
+              flex-direction: column;
+              gap: 1rem;
+            `}>
+              {[
+                { label: 'Watchmakers', value: '6' },
+                { label: 'Annual production', value: '30' },
+                { label: 'Components in-house', value: '100%' },
+                { label: 'Service interval', value: '7 years' },
+              ].map(stat => (
+                <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                  <span style="font-size: var(--text-label); color: var(--color-text-subtle);">{stat.label}</span>
+                  <span style={`
+                    font-family: var(--font-mono);
+                    font-size: var(--text-label);
+                    color: var(--color-text-muted);
+                    letter-spacing: -0.01em;
+                  `}>{stat.value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Row 2: reversed 40/60 — craft and philosophy -->
+      <div style={`
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+        gap: 5rem;
+        align-items: start;
+        padding-bottom: var(--space-section-sm);
+        border-bottom: 1px solid var(--color-border-subtle);
+        margin-bottom: var(--space-section-sm);
+      `} class="story-row reveal">
+
+        <!-- Left: image -->
+        <div style={`
+          border-radius: var(--radius-lg);
+          overflow: hidden;
+          border: 1px solid var(--color-border-subtle);
+        `}>
+          <img
+            src="https://picsum.photos/seed/luminate-craftwork/600/360"
+            alt="A watchmaker working under magnification at the Luminate bench"
+            width="600"
+            height="750"
+            loading="lazy"
+            style="width: 100%; height: 360px; object-fit: cover; object-position: center;"
+          />
+        </div>
+
+        <!-- Right: craft text -->
+        <div style="padding-top: 0.5rem;">
+          <h2 style={`
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            letter-spacing: -0.03em;
+            color: var(--color-text);
+            line-height: 1.1;
+            text-wrap: balance;
+            margin-bottom: 1.75rem;
+          `}>
+            On the question of why we make each component ourselves.
+          </h2>
+          <div style="display: flex; flex-direction: column; gap: 1.25rem; max-width: 58ch;">
+            <p style="color: var(--color-text-muted); line-height: 1.75;">
+              The answer is not principled. It is practical. A component made to someone else's tolerance is a component made to someone else's standard. We have specific requirements for hardness, surface finish, and dimensional accuracy that exceed what we can reliably specify in a purchase order.
+            </p>
+            <p style="color: var(--color-text-muted); line-height: 1.75;">
+              The mainspring of the Calibre I is made from a strip of Nivarox 1 alloy, hardened, tempered, and surface-finished in-house. The process generates a spring with a yield strength of 1,900 N/mm2 and a surface Ra of 0.05 microns. We have tried to source equivalent springs externally. We have not succeeded.
+            </p>
+            <p style="color: var(--color-text-muted); line-height: 1.75;">
+              This is not a marketing claim. It is the reason we make thirty watches per year and not three hundred.
+            </p>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Row 3: Full-width — typography as solo visual -->
+      <div class="reveal" style="text-align: center; padding: var(--space-section-sm) 0;">
+        <blockquote style="margin: 0;">
+          <p style={`
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+            font-weight: 400;
+            color: var(--color-text-muted);
+            line-height: 1.35;
+            max-width: 50ch;
+            margin: 0 auto;
+            letter-spacing: -0.01em;
+            text-wrap: balance;
+          `}>
+            "A watch is the only object a person carries that is expected to work correctly
+            every second of every hour of every day for a century without failure.
+            This expectation is not unreasonable. It is the specification."
+          </p>
+          <footer style="margin-top: 1.75rem;">
+            <cite style={`
+              font-family: var(--font-body);
+              font-style: normal;
+              font-size: var(--text-label);
+              letter-spacing: 0.08em;
+              text-transform: uppercase;
+              color: var(--color-text-subtle);
+            `}>Henrik Lumiere</cite>
+          </footer>
+        </blockquote>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style={`
+    background: var(--color-surface);
+    padding: var(--space-section-sm) 0;
+    border-top: 1px solid var(--color-border-subtle);
+  `}>
+    <div class="container">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;">
+        <div>
+          <h2 style={`
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            letter-spacing: -0.025em;
+            color: var(--color-text);
+          `}>Ready to begin a conversation?</h2>
+          <p style="color: var(--color-text-muted); margin-top: 0.5rem; font-size: var(--text-body);">
+            We respond to every inquiry within two working days.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <a href="/collection" class="btn btn-ghost">View collection</a>
+          <a href="/contact" class="btn btn-primary">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  @media (max-width: 767px) {
+    .story-row {
+      grid-template-columns: 1fr !important;
+      gap: 2.5rem !important;
+    }
+  }
+</style>

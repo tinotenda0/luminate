@@ -1,0 +1,91 @@
+---
+const navLinks = [
+  { label: 'Collection', href: '/collection' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header>
+  <div class="nav-wrapper" role="banner">
+    <nav id="nav-pill" class="nav-pill" aria-label="Primary navigation">
+      <!-- Wordmark -->
+      <a href="/" class="nav-logo" aria-label="Luminate Atelier, home">
+        Luminate
+      </a>
+
+      <!-- Links -->
+      <ul class="nav-links" role="list">
+        {navLinks.map(link => (
+          <li>
+            <a
+              href={link.href}
+              aria-current={currentPath.startsWith(link.href) ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <!-- CTA -->
+      <div class="nav-cta">
+        <a href="/contact" class="btn btn-ghost" style="padding: 0.5rem 1.25rem; font-size: 0.75rem;">
+          Commission a piece
+        </a>
+      </div>
+
+      <!-- Hamburger -->
+      <button
+        id="nav-hamburger"
+        class="nav-hamburger"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-overlay"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <line x1="2" y1="6" x2="18" y2="6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="2" y1="10" x2="18" y2="10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="2" y1="14" x2="14" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile overlay -->
+  <div
+    id="nav-overlay"
+    class="nav-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Navigation menu"
+  >
+    <div class="nav-overlay-header">
+      <span class="nav-logo">Luminate</span>
+      <button
+        id="nav-overlay-close"
+        class="nav-overlay-close"
+        aria-label="Close navigation menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <line x1="4" y1="4" x2="16" y2="16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="16" y1="4" x2="4" y2="16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="nav-overlay-links" aria-label="Mobile navigation">
+      {navLinks.map(link => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+    </nav>
+
+    <div class="nav-overlay-footer">
+      <a href="/contact" class="btn btn-primary" style="width: 100%; justify-content: center;">
+        Commission a piece
+      </a>
+    </div>
+  </div>
+</header>

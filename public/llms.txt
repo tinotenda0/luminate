@@ -1,0 +1,23 @@
+# Luminate Atelier
+
+> Luminate Atelier is a fictional haute horlogerie house creating thirty bespoke mechanical timepieces per year. Each piece is made to order, with a delivery time of eleven months.
+
+## Site sections
+
+- [Home](https://luminate-horology.com/) — Overview of the atelier and featured pieces
+- [Collection](https://luminate-horology.com/collection) — All five current calibres
+- [About](https://luminate-horology.com/about) — The atelier's philosophy, craft, and history
+- [Contact](https://luminate-horology.com/contact) — Commission inquiries and appointments
+
+## Collection
+
+- [Calibre I](https://luminate-horology.com/collection/calibre-i) — Hand-wound time-only, from CHF 48,000
+- [Perpetual V](https://luminate-horology.com/collection/perpetual-v) — Perpetual calendar with moonphase, from CHF 124,000
+- [Tourbillon II](https://luminate-horology.com/collection/tourbillon-ii) — Flying tourbillon at 6 o'clock, from CHF 310,000
+- [Grande Sonnerie](https://luminate-horology.com/collection/grande-sonnerie) — Minute repeater and grande/petite sonnerie, from CHF 580,000
+- [Chrono IV](https://luminate-horology.com/collection/chrono-iv) — Column-wheel chronograph, from CHF 96,000
+
+## About this site
+
+This site is built with Astro and serves as the public presence of Luminate Atelier.
+For press and media inquiries, use the contact page.

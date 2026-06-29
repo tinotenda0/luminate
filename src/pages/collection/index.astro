@@ -1,0 +1,139 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const watches = await getCollection('watches');
+const sorted = watches.sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout
+  title="The Collection"
+  description="Five calibres, each made entirely in-house. Time-only, perpetual calendar, tourbillon, grande sonnerie, and chronograph. Starting from CHF 48,000."
+>
+  <!-- Page header -->
+  <section style={`
+    padding-top: 10rem;
+    padding-bottom: 4rem;
+    background: var(--color-bg);
+    position: relative;
+    overflow: hidden;
+  `}>
+    <!-- Subtle dot grid background -->
+    <div aria-hidden="true" style={`
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, oklch(24% 0.018 45) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.6;
+      pointer-events: none;
+    `}></div>
+
+    <div class="container" style="position: relative; z-index: 1;">
+      <p class="text-eyebrow" style="margin-bottom: 1rem;">Luminate Atelier</p>
+      <h1 style={`
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(2.5rem, 6vw, 5rem);
+        letter-spacing: -0.035em;
+        color: var(--color-text);
+        line-height: 1.05;
+        text-wrap: balance;
+        max-width: 22ch;
+      `}>
+        The Collection
+      </h1>
+      <p style="margin-top: 1.25rem; color: var(--color-text-muted); max-width: 52ch; line-height: 1.7; font-size: 0.9375rem;">
+        Five calibres. Each exists because there was something worth making that no existing watch already made correctly.
+      </p>
+    </div>
+  </section>
+
+  <!-- Collection grid — asymmetric layout with hierarchy -->
+  <section style={`
+    background: var(--color-surface);
+    padding: 4rem 0 var(--space-section);
+  `}>
+    <div class="container">
+      <div style={`
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 1.25rem;
+      `}>
+        {sorted.map((watch, i) => (
+          <a
+            href={`/collection/${watch.slug}`}
+            class={`watch-card reveal ${i === 0 ? 'watch-card-large' : ''}`}
+            style={i === 0 ? 'grid-column: 1 / -1;' : ''}
+          >
+            <div class={`watch-card-image ${i === 0 ? '' : ''}`}
+                 style={i === 0 ? 'aspect-ratio: 21/9;' : ''}>
+              <img
+                src={watch.data.image || `https://picsum.photos/seed/luminate-hero-dark/700/450`}
+                alt={watch.data.title}
+                width={i === 0 ? 1200 : 600}
+                height={i === 0 ? 514 : 400}
+                loading={i === 0 ? 'eager' : 'lazy'}
+              />
+            </div>
+            <div class="watch-card-body">
+              <span class="watch-card-category">{watch.data.category}</span>
+              <h2 class="watch-card-title" style={i === 0 ? 'font-size: 1.75rem;' : ''}>
+                {watch.data.title}
+              </h2>
+              {i === 0 && (
+                <p class="watch-card-desc">{watch.data.description}</p>
+              )}
+              <div class="watch-card-footer">
+                <span class="watch-card-price">{watch.data.price}</span>
+                <span class="watch-card-arrow">&#8594;</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA section -->
+  <section style={`
+    background: var(--color-bg);
+    padding: var(--space-section-sm) 0;
+    border-top: 1px solid var(--color-border-subtle);
+  `}>
+    <div class="container">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 2rem;" class="cta-row">
+        <div>
+          <h2 style={`
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--color-text);
+            text-wrap: balance;
+          `}>
+            None of these quite right?
+          </h2>
+          <p style="color: var(--color-text-muted); margin-top: 0.625rem; max-width: 48ch; line-height: 1.65; font-size: var(--text-body);">
+            Every piece we make is the result of a conversation. Tell us what you have in mind.
+          </p>
+        </div>
+        <a href="/contact" class="btn btn-primary" style="flex-shrink: 0;">
+          Start a conversation
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  @media (max-width: 639px) {
+    .cta-row {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+    }
+    .cta-row .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
